@@ -3,10 +3,10 @@
 
 ## Pages
 
-- [Player Guide](Player-Guide.md)
-- [ATM Flow](ATM-Flow.md)
-- [Admin Commands](Admin-Commands.md)
-- [Configuration](Configuration.md)
+- [Player Guide](https://github.com/NadirKhoulali/Ultimate-Banking-System-UBS/wiki/Player-Guide)
+- [ATM Flow](https://github.com/NadirKhoulali/Ultimate-Banking-System-UBS/wiki/ATM-Flow)
+- [Admin Commands](https://github.com/NadirKhoulali/Ultimate-Banking-System-UBS/wiki/Admin-Commands)
+- [Configuration](https://github.com/NadirKhoulali/Ultimate-Banking-System-UBS/wiki/Configuration)
 
 ## Quick Summary
 
