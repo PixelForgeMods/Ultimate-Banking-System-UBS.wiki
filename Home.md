@@ -1,6 +1,5 @@
 # Ultimate Banking System Wiki
 
-This folder contains wiki-ready pages for the UBS GitHub wiki.
 
 ## Pages
 
