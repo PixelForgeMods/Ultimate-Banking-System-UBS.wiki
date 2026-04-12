@@ -1,19 +1,29 @@
 # Ultimate Banking System Wiki
 
+This wiki tracks the current UBS feature set and command surface.
 
-## Pages
+## Start Here
 
-- [Player Guide](https://github.com/NadirKhoulali/Ultimate-Banking-System-UBS/wiki/Player-Guide)
-- [ATM Flow](https://github.com/NadirKhoulali/Ultimate-Banking-System-UBS/wiki/ATM-Flow)
-- [Admin Commands](https://github.com/NadirKhoulali/Ultimate-Banking-System-UBS/wiki/Admin-Commands)
-- [Configuration](https://github.com/NadirKhoulali/Ultimate-Banking-System-UBS/wiki/Configuration)
+- [Player Guide](Player-Guide.md)
+- [ATM Flow](ATM-Flow.md)
+- [Admin Commands](Admin-Commands.md)
+- [Configuration](Configuration.md)
+- [Migration Guide](Migration-Guide.md)
 
-## Quick Summary
+## System Overview
 
-UBS adds:
+UBS provides:
 
-- multi-account banking
-- ATM interface with PIN auth
-- physical cash bills for ATM deposit/withdraw
-- transfer + transaction history
-- admin moderation/report/import tools
+- account-based banking with PIN-protected ATM access
+- physical cash bills for ATM withdraw/deposit
+- transfer history, limits, and anti-abuse controls
+- pay request workflows in chat and ATM UI
+- player-owned banks with governance, staffing, products, and reserve controls
+- central-bank policy and settlement controls
+- admin moderation, audit, and import tools
+
+## Notes
+
+- Daily withdrawal resets and many lifecycle systems are tick-driven.
+- Interest, renewals, audits, and taxes are server-side scheduled flows.
+- Keep config values aligned with your server economy scale before launch.
