@@ -1,7 +1,7 @@
 # Ultimate Banking System Wiki
 
 This wiki tracks the current UBS feature set and command surface.
-
+ 
 ## Start Here
 
 - [Player Guide](Player-Guide.md)
