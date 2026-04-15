@@ -11,6 +11,7 @@ UBS uses common config values to tune security, banking behavior, and macro-econ
 - `DailyWithdrawalLimitSaving`
 - `DailyWithdrawalLimitMoneyMarket`
 - `DailyWithdrawalLimitCertificate`
+- `PaymentTerminalFeedbackTicks` (legacy key, terminal feedback lock is currently fixed to 2 seconds)
 
 ## Scheduling
 
