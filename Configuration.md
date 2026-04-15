@@ -7,6 +7,7 @@ UBS uses common config values to tune security, banking behavior, and macro-econ
 - `TransactionsPerMinute`
 - `DefaultATMWithdrawalLimit`
 - `DailyWithdrawalLimit`
+- `GlobalMaxSingleTransaction` (also caps handheld terminal max save value; default `50000`)
 - `DailyWithdrawalLimitChecking`
 - `DailyWithdrawalLimitSaving`
 - `DailyWithdrawalLimitMoneyMarket`

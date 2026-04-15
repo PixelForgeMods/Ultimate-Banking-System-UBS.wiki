@@ -80,6 +80,12 @@ Configurable fields:
 
 Save writes config directly to the handheld item.
 
+Validation notes:
+
+- Handheld price accepts whole dollars up to and including the configured max.
+- Default max is `50000` and is controlled by `GlobalMaxSingleTransaction`.
+- Values above the configured max are rejected on save with an explicit max-limit error.
+
 ## Redstone Behavior
 
 - Terminal outputs comparator-style power from block `POWER_LEVEL` (`0..15`).
@@ -127,3 +133,4 @@ Common causes:
 - expired/blocked/invalid credit card
 - missing merchant account
 - invalid terminal price
+- configured max exceeded (handheld save validation)
