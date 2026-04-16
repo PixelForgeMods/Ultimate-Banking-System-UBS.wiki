@@ -10,6 +10,8 @@
    - no PIN set: player must create and confirm a 4-digit PIN
    - PIN set: player must authenticate with the 4-digit PIN
 4. Main ATM menu opens after successful PIN auth.
+<img width="500" alt="2026-04-15_23-35-08-png" src="https://github.com/user-attachments/assets/669d1fdf-4657-42a9-ac74-7ca79d8e4b1f" />
+sssssss
 
 ## Main ATM Actions
 
