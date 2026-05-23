@@ -162,7 +162,7 @@ if (!api.isServerAvailable()) {
 Guard integration so your mod does not crash when UBS is missing.
 
 ```java
-import net.minecraftforge.fml.ModList;
+import net.neoforged.fml.ModList;
 
 boolean hasUbs = ModList.get().isLoaded("ultimatebankingsystem");
 if (!hasUbs) {
@@ -189,15 +189,58 @@ String apiVersion = api.getApiVersion();
 ### Account read/write
 
 ```java
+import java.math.BigDecimal;
+
 var bal = api.getBalance(accountId);
 if (bal.success()) {
     // bal.balanceAfter()
 }
 
-var tx = api.transfer(senderAccountId, receiverAccountId, 250L);
+var tx = api.transfer(senderAccountId, receiverAccountId, new BigDecimal("250.50"), "EXAMPLE_ORDER:1234");
 if (!tx.success()) {
     // tx.reason()
 }
+```
+
+### Player account checks
+
+```java
+import java.util.List;
+import java.util.UUID;
+
+if (!api.playerHasAnyAccount(playerId)) {
+    // Ask the player to create a UBS account before using this integration.
+}
+
+List<UUID> accountIds = api.getPlayerAccountIds(playerId);
+
+if (api.playerHasAvailablePrimaryAccount(playerId)
+        && api.primaryAccountCanSend(playerId, new BigDecimal("250.50"))) {
+    // The player's primary account exists and can send this payment.
+}
+```
+
+### UI alerts
+
+```java
+import net.austizz.ultimatebankingsystem.api.ApiAlertTone;
+
+api.sendUiAlert(
+        playerId,
+        "Auction House",
+        "Your bid was accepted.",
+        ApiAlertTone.SUCCESS,
+        4200
+);
+
+api.sendUiAlert(
+        playerId,
+        "Auction House",
+        "Raw payload-style warning.",
+        true,
+        5000,
+        ApiAlertTone.WARNING.id()
+);
 ```
 
 ### Cheque / note issue
