@@ -103,7 +103,7 @@ Validation notes:
 
 Alternative command flow:
 
-- `/account shop pay <amount> [shop]`
+- `/account shop pay <amount> [shop]` - Pays a merchant without using a placed terminal block. UBS first checks whether you are holding a valid credit card and uses that card's linked account when possible. If no usable card is held, UBS falls back to your primary account. The optional `[shop]` value is used as the shop label unless it is a UUID, in which case UBS treats it as the merchant destination account ID.
 
 Notes:
 
