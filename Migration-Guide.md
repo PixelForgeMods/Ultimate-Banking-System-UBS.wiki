@@ -11,12 +11,12 @@ UBS can import account data from common server economy/banking plugins.
 
 ## Commands
 
-- `/ubs admin import csv <path>` - Imports UBS accounts from a CSV file. Use this for custom exports or spreadsheets where you can control the columns. Existing matching accounts are updated and missing accounts can be created.
-- `/ubs admin import essentialsx <path>` - Imports EssentialsX-style userdata from a folder or YAML file. Use this when migrating from EssentialsX Economy data.
-- `/ubs admin import cmi <path>` - Imports CMI-style userdata from a folder or YAML file. It uses the same YAML reader as the EssentialsX importer but labels the audit history as a CMI import.
-- `/ubs admin import iconomy <path>` - Imports simple iConomy-style balances from a flat file using `player,balance` or `player:balance` rows. Imported balances go into Central Bank checking accounts.
+- `/ubs admin import csv <path>`
+- `/ubs admin import essentialsx <path>`
+- `/ubs admin import cmi <path>`
+- `/ubs admin import iconomy <path>`
 
-Alias: `/bank admin import ...` runs the same import commands through the `/bank admin` command root.
+Alias: `/bank admin import ...`
 
 ## CSV Format
 

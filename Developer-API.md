@@ -4,7 +4,10 @@ This page describes UBS API access for other mods/plugins and the built-in place
 
 API baseline in this release: `1.2.1`
 
+Dashboard addon API baseline: `1.3.0`
+
 Need implementation guidance? Start with the [Developer Integration Tutorial](Developer-Integration-Tutorial.md).
+For web dashboard extensions, see [Dashboard Addon API](Dashboard-Addon-API.md).
 
 ## Java API Entry Point
 
@@ -12,6 +15,12 @@ Use:
 
 ```java
 UltimateBankingApi api = UltimateBankingApiProvider.get();
+```
+
+Dashboard host API:
+
+```java
+UltimateBankingDashboardApi dashboardApi = UltimateBankingDashboardApiProvider.get();
 ```
 
 ## Core API Operations

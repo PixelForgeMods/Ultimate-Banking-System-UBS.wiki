@@ -17,6 +17,7 @@ Current release target: `1.2.4`
 - [Migration Guide](Migration-Guide.md)
 - [Developer API](Developer-API.md)
 - [Developer Integration Tutorial](Developer-Integration-Tutorial.md)
+- [Dashboard Addon API](Dashboard-Addon-API.md)
 
 ## System Overview
 

@@ -3,7 +3,7 @@
 ## Getting Started
 
 1. Create an account:
-   - `/account open checking "Central Bank"` - Creates a checking account at the named bank. Replace `checking` with another supported account type when available, and replace `Central Bank` with the exact bank name you want to join.
+   - `/account open checking "Central Bank"`
 2. Open an ATM block.
 3. Select an account.
 4. Complete PIN flow:
@@ -24,7 +24,7 @@
 
 Send request:
 
-- `/account payrequest <player> <amount> [destinationAccountId]` - Sends a payment request to another online player. If `destinationAccountId` is provided, the payment is routed to that account; otherwise UBS uses your default receiving account.
+- `/account payrequest <player> <amount> [destinationAccountId]`
 
 Receive request:
 
@@ -104,19 +104,19 @@ See:
 
 - Client keybind defaults to `Shift + F` (rebindable key + Shift safety modifier).
 - Players can opt in/out:
-  - `/account pickpocket toggle` - Switches your pickpocket participation on or off. If disabled, you cannot be pickpocketed and cannot pickpocket others.
-  - `/account pickpocket status` - Shows whether your pickpocket participation is currently enabled or disabled.
+  - `/account pickpocket toggle`
+  - `/account pickpocket status`
 
 If disabled, you are immune and also cannot pickpocket others.
 
 ## HUD and Safe Box
 
-- `/account hud toggle` - Turns the on-screen UBS balance HUD on or off for your client.
-- `/account hud primary` - Makes the HUD follow your current primary account balance.
-- `/account hud account <accountId>` - Makes the HUD follow one specific account UUID. Use this if you manage multiple accounts and want one account shown at all times.
-- `/account safebox list` - Shows the items currently stored in your UBS safe box.
-- `/account safebox deposit` - Deposits the item you are holding into the next available safe box slot.
-- `/account safebox withdraw <slot>` - Withdraws the item stored in the selected safe box slot back to your inventory.
+- `/account hud toggle`
+- `/account hud primary`
+- `/account hud account <accountId>`
+- `/account safebox list`
+- `/account safebox deposit`
+- `/account safebox withdraw <slot>`
 
 ## World Cash Economy
 
@@ -135,11 +135,11 @@ Depending on server config, UBS can add:
 
 ## Useful Commands
 
-- `/account info` - Shows details for your primary account, including bank, account ID, type, balance, creation date, and clickable shortcuts.
-- `/account info list` - Lists all accounts you own, marks the primary account, and provides copy/open actions for account IDs.
-- `/account transfer <senderAccountUUID> <receiverAccountUUID> <amount>` - Moves money from one account UUID to another. You must be allowed to use the sending account, the amount must be positive, and frozen accounts cannot transfer.
-- `/account transaction list <accountUUID>` - Shows the transaction history for the selected account. Entries can be clicked to open the full transaction details.
-- `/account shop pay <amount> [shop]` - Pays a shop or merchant from your held valid credit-card account, or from your primary account if no usable card is held. If `[shop]` is a UUID, UBS treats it as a merchant account ID; otherwise it is used as a shop label.
-- `/bank reserve` - Shows reserve, deposits, minimum reserve, reserve ratio, daily cap, daily used amount, and remaining daily capacity for your owned bank or current bank context.
-- `/bank dashboard` - Shows a bank-owner liquidity dashboard with status, risk level, reserve shortfall, lending capacity, queued withdrawals, and Federal Funds Rate.
-- `/bank heist start <bankName>` - Placeholder command for the future heist system. It currently reports that heists are coming soon.
+- `/account info`
+- `/account info list`
+- `/account transfer <senderAccountUUID> <receiverAccountUUID> <amount>`
+- `/account transaction list <accountUUID>`
+- `/account shop pay <amount> [shop]`
+- `/bank reserve`
+- `/bank dashboard`
+- `/bank heist start <bankName>` (Coming Soon)
