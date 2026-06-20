@@ -2,7 +2,7 @@
 
 This page describes UBS API access for other mods/plugins and the built-in placeholder resolver.
 
-API baseline in this release: `1.2.1`
+API baseline in this release: `1.2.2`
 
 Dashboard addon API baseline: `2.0.0`
 
