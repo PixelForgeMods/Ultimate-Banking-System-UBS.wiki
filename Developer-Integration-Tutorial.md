@@ -184,6 +184,18 @@ UltimateBankingApi api = UltimateBankingApiProvider.get();
 String apiVersion = api.getApiVersion();
 ```
 
+Dashboard API bootstrap:
+
+```java
+import net.austizz.ultimatebankingsystem.api.dashboard.UltimateBankingDashboardApi;
+import net.austizz.ultimatebankingsystem.api.dashboard.UltimateBankingDashboardApiProvider;
+
+UltimateBankingDashboardApi dashboardApi = UltimateBankingDashboardApiProvider.get();
+String dashboardApiVersion = dashboardApi.getDashboardApiVersion();
+```
+
+Use the dashboard API when your mod wants to appear in the UBS web dashboard instead of hosting its own web server. Full step-by-step docs: [Dashboard Addon API](Dashboard-Addon-API.md).
+
 ## 10. Common usage examples
 
 ### Account read/write
@@ -231,7 +243,55 @@ if (api.playerHasAvailablePrimaryAccount(playerId)
 
 `playerHasAvailablePrimaryAccount`, `primaryAccountCanSend`, and `primaryAccountCanReceive` require an explicitly selected primary account. Use `playerHasAvailableAccount` when any usable owned account is acceptable.
 
-### UI alerts
+### Notifications (recommended)
+
+Use Notification API v2 for new integrations. Select a semantic type for the event and a priority for urgency; do not use `ERROR` merely to make a notice visually prominent.
+
+```java
+import net.austizz.ultimatebankingsystem.api.ApiNotificationPriority;
+import net.austizz.ultimatebankingsystem.api.ApiNotificationRequest;
+
+var result = api.sendNotification(
+        playerId,
+        ApiNotificationRequest.transaction("Your bid payment was accepted.")
+                .channel("auction_house")
+                .source("Ultimate Auction System")
+                .title("Bid accepted")
+                .detail("The amount is reserved until the auction closes.")
+                .priority(ApiNotificationPriority.NORMAL)
+                .durationMs(5200)
+                .build()
+);
+
+if (!result.success()) {
+    // The most common reason is that the target player is offline.
+}
+```
+
+For a long-running operation, reuse a stable ID so the visible card updates in place:
+
+```java
+String notificationId = "auction:index:" + playerId;
+
+api.sendNotification(playerId, ApiNotificationRequest.progress(notificationId, "Indexing auctions")
+        .channel("auction_house")
+        .source("Ultimate Auction System")
+        .indeterminateProgress()
+        .build());
+
+api.sendNotification(playerId, ApiNotificationRequest.success("Auction index is ready")
+        .id(notificationId)
+        .channel("auction_house")
+        .source("Ultimate Auction System")
+        .title("Sync complete")
+        .build());
+```
+
+Use `dismissNotification`, `clearNotificationChannel`, or `clearNotifications` for explicit cleanup. Sticky notifications must be dismissed or cleared.
+
+### Legacy UI alerts
+
+The old alert API remains supported for integrations compiled against API `1.2.x`. It retains the original top-center card and queue behavior. Prefer v2 in new code.
 
 ```java
 import net.austizz.ultimatebankingsystem.api.ApiAlertTone;
