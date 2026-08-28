@@ -1,6 +1,6 @@
 # Developer API
 
-UBS exposes a server-side Java API for NeoForge `1.21.1`. API version `2.0.0` adds management surfaces for banks, shops, heists, and general server discovery while retaining the existing finance, cash, notification, and market-price methods.
+UBS exposes a server-side Java API for NeoForge `1.21.1`. This page describes the complete public surface shipped by UBS `2.1.1`, including finance, cash, notifications, price statistics, bank/shop/heist management, idempotent economy operations, dashboards, placeholders, and extension registries.
 
 ## Entry Points
 
@@ -14,7 +14,7 @@ var shops = UltimateBankingApiProvider.shops();
 var heists = UltimateBankingApiProvider.heists();
 ```
 
-`finance.getApiVersion()` returns `2.0.0`.
+`finance.getApiVersion()` returns `2.1.1`.
 
 ## Contract and Threading
 
@@ -285,3 +285,114 @@ Registry implementations isolate provider exceptions so one addon does not break
 - Keep optional integration classes isolated until `ModList.get().isLoaded("ultimatebankingsystem")` is true.
 - Do not retain internal UBS objects or mutate NBT directly. Use IDs, snapshots, and API methods.
 
+## Complete Public Surface
+
+The following tables cover the public entry points and extension types that are easy to miss when reading only the main finance interface.
+
+### API providers
+
+| Class | Method | Purpose |
+|---|---|---|
+| `UltimateBankingApiProvider` | `get()` | Core banking, cash, notifications, prices, placeholders, and compatibility methods |
+| `UltimateBankingApiProvider` | `server()` | Server discovery and player portfolios |
+| `UltimateBankingApiProvider` | `banks()` | Bank management |
+| `UltimateBankingApiProvider` | `shops()` | Shop management |
+| `UltimateBankingApiProvider` | `heists()` | Heist state and planning |
+| `UltimateBankingApiProvider` | `economy()` | Idempotent economy operations |
+| `UltimateBankingDashboardApiProvider` | `get()` | Dashboard registration API |
+| `UltimateBankingDashboardApiProvider` | `registry()` | Dashboard lookup and validation helpers |
+
+### Data records
+
+| Record | Contains |
+|---|---|
+| `ApiAccountSnapshot` | Account ID, player/bank IDs, type and display label, balance, primary/frozen state, creation time |
+| `ApiBankSnapshot` | Bank identity, status, deposits, reserve, loans, lending capacity, interest rate, account count |
+| `ApiTransactionSnapshot` | Transaction ID, sender/receiver, amount, timestamp, description |
+| `ApiServerSnapshot` | API version, online player count, bank/account/shop counts, active heists, features |
+| `ApiPlayerPortfolioSnapshot` | Player accounts, balances, owned/accessed banks and shops, current heist |
+| `ApiBankManagementSnapshot` | Management-focused bank state, premise/safe readiness, staff/teller counts |
+| `ApiBankStaffingSnapshot` | Immutable employees and tellers; employee roles/salary/access and teller identity/position/state |
+| `ApiBankPremiseSnapshot` | Premise bounds, exit/facing, access mode, safe/vault counts and readiness |
+| `ApiSafeDepositSetupSnapshot` | Safe-deposit enabled state, readiness counts, blockers, and premises |
+| `ApiBankTellerSnapshot` | Teller entity ID, variant, position, active/bound state |
+| `ApiShopManagementSnapshot` | Shop identity, owner, type, level, revenue, claims, setup/open state, capacities, participants |
+| `ApiShopParticipantSnapshot` | Player, role, online state, and computed management/build permissions |
+| `ApiHeistSessionSnapshot` | Session phase/timing, target, alarm/loot state, members, drills, hacks, breached targets |
+| `ApiHeistMemberSnapshot` | Crew member identity, role, ready/online/active state, health and score |
+| `ApiHeistTargetSnapshot` | Premise bounds/exit, target positions, blockers, loot sources, cooldown |
+| `ApiHeistDrillSnapshot` | Drill target/type, state, timing, stall information |
+| `ApiHeistHackSnapshot` | Computer target, state, timing, and completion information |
+| `ApiBlockPosition` | Dimension plus integer `x`, `y`, `z` |
+| `ApiBlockBounds` | Normalized dimension bounds, `volume()`, and `contains(position)` |
+
+### Economy model types
+
+| Type | Purpose |
+|---|---|
+| `ApiEconomySnapshotRequest` | Player-visible or reconciliation snapshot filter; includes transaction time and limit |
+| `ApiEconomySnapshot` | Economy API version, revision, generation time, accounts, transactions, and escrows |
+| `ApiAccessibleAccountSnapshot` | Account data plus principal, viewer role, access roles, and capabilities |
+| `ApiEconomyTransactionSnapshot` | Economy transaction record with occurrence time and description |
+| `ApiEconomyTransferLeg` | One sender/receiver/amount/reference leg for multi-leg transfers |
+| `ApiEconomyOperationRequest` | Idempotency key, operation type, actor, accounts, amount, metadata, and legs |
+| `ApiEconomyOperationResult` | Status, error code/message, operation ID, duplicate flag, revision, affected IDs, escrow |
+| `ApiEscrowSnapshot` | Escrow identity, purpose/status, holding account, balance, contributors, timestamps |
+| `ApiAccountCapability` | `VIEW`, `DEPOSIT`, `WITHDRAW`, `MANAGE` |
+| `ApiAccountRole` | `NONE`, `VIEW`, `DEPOSIT`, `WITHDRAW`, `MANAGE`, `OWNER`; `capabilities()` and `parse(value)` |
+| `ApiAccountPrincipalType` | `PLAYER` or `INSTITUTION` |
+| `ApiEconomyActorType` | `PLAYER` or `OFFICIAL_SYSTEM` |
+| `ApiEconomyOperationType` | Transfer, primary-account, institution, access, freeze, admin, and escrow operations |
+| `ApiEconomyOperationStatus` | `SUCCEEDED` or `FAILED` |
+
+### Notification model types
+
+`ApiNotificationRequest` is immutable and has builder factories `success`, `error`, `warning`, `info`, `transaction`, `security`, and `progress`. The builder supports stable IDs, channels, source/title/detail, priority, placement, duration, determinate or indeterminate progress, stickiness, sound, and replacement.
+
+| Type | Values |
+|---|---|
+| `ApiNotificationType` | `SUCCESS`, `ERROR`, `WARNING`, `INFO`, `TRANSACTION`, `SECURITY`, `MESSAGE`, `PROGRESS`, `SYSTEM` |
+| `ApiNotificationPriority` | `LOW`, `NORMAL`, `HIGH`, `CRITICAL` |
+| `ApiNotificationPlacement` | `AUTO`, `TOP_RIGHT`, `TOP_CENTER`, `BOTTOM_RIGHT` |
+| `ApiAlertTone` | Legacy alert tone values for old integrations |
+| `ApiAlertResult` | Legacy alert delivery result |
+
+### Dashboard builders and callbacks
+
+| API | Purpose |
+|---|---|
+| `DashboardDefinition.builder(modId, title)` | Creates a dashboard definition; add panels/pages and defaults |
+| `DashboardPanelDefinition.builder(id, title)` | Creates a panel; add widgets, subtitle, order, and native route |
+| `DashboardPageDefinition.builder(id, title)` | Creates a page; set route pattern, data URL, order, and components |
+| `DashboardWidgetDefinition.builder(id, type)` | Creates a widget; set layout, iframe path, options, and callbacks |
+| `DashboardComponentDefinition.builder(id, type)` | Creates a page component; set data path, children, options, and actions |
+| `DashboardActionDefinition.builder(id, label)` | Creates an action; set HTTP method, endpoint, confirmation, refresh, options |
+| `DashboardComponents.*` | Helpers for stack, panel, two-column, KPI group, table, and chart panel |
+| `DashboardDataProvider` | `provide(context)` supplies widget data |
+| `DashboardActionHandler` | `handle(context, body)` handles an action |
+| `DashboardRouteHandler` | `handle(context, routePath, body)` handles a route |
+| `DashboardResponse` | `ok`, `badRequest`, `notFound`, `methodNotAllowed`, and `serverError` responses |
+| `DashboardRequestContext` | Server, session, remote address, IDs, method, route, query parameters, and `firstQueryValue` |
+
+Use `DashboardWidgetType` and `DashboardComponents` constants rather than spelling renderer IDs manually. The registry rejects invalid lowercase IDs, duplicate IDs, missing titles, and duplicate nested component/action IDs.
+
+## Integration Patterns
+
+### Payment integration
+
+1. Resolve or store account IDs, not account object references.
+2. Use `validateAccountCanSend` only to explain disabled UI.
+3. Execute the reference-aware transfer or `economy().execute` with a stable idempotency key.
+4. Show the returned `ApiTransactionResult` or `ApiEconomyOperationResult` through `sendNotification`.
+
+### Management UI
+
+Use management snapshots for rendering, then call the matching permission method before enabling controls. Refresh after each mutation because roles, setup readiness, capacities, and opening hours can change independently.
+
+### Heist addon
+
+Use `getActiveSessions` for live state, subscribe to `HeistLifecycleEvent` for transitions, and register only narrow door/loot adapters. Do not poll block states or infer alarms from client rendering.
+
+### Optional dependency
+
+Keep UBS imports in an integration class if UBS is optional. Register that integration only when the mod is loaded and use `isAvailable()` at runtime. This prevents a missing UBS installation from crashing another mod during class loading.
