@@ -2,6 +2,11 @@
 
 Use `/account note write <amount>` to issue a bank note. Use `/account cheque write <player> <amount>` for a named payee. Check the amount and recipient before handing over the item.
 
-At the teller open **Cash & Instruments** and inspect the document. Check the issuer and value before redemption. Notes and cheques have individual redemption records. To deposit ordinary bills or coins, use [cash and wallets](https://github.com/PixelForgeMods/Ultimate-Banking-System-UBS/wiki/Cash-and-Wallets).
+At the teller, open **Cheques & notes**. On a narrow screen the same service is labeled **Instruments**.
 
-![Bank teller Cash and Instruments menu](https://raw.githubusercontent.com/wiki/PixelForgeMods/Ultimate-Banking-System-UBS/images/guide-27.png)
+- To issue a document, choose **Issue**, then **Cheque** or **Bank note**. Select the funding account and enter the amount in whole dollars. A cheque also needs the recipient's player name.
+- To redeem one, carry the document, choose **Redeem** and select its type. **Deposit to account** credits the selected account. **Cash out** pays physical tender. Each document can be redeemed once.
+
+![Teller issuing a cheque with the account, amount and recipient fields](https://raw.githubusercontent.com/wiki/PixelForgeMods/Ultimate-Banking-System-UBS/images/guide-27.png)
+
+For ordinary bills and coins, see [cash and wallets](https://github.com/PixelForgeMods/Ultimate-Banking-System-UBS/wiki/Cash-and-Wallets).
