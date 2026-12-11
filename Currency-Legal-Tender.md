@@ -1,6 +1,6 @@
-# Currency & Legal Tender
+# Recognize UBS cash and valuables
 
-This page lists every UBS legal-tender cash item currently in the mod.
+Check a bill or coin against the tables below before making an exact deposit. For packing large quantities see [money straps](https://github.com/PixelForgeMods/Ultimate-Banking-System-UBS/wiki/Money-Stacks). For storing and valuing bars see [safes and bullion](https://github.com/PixelForgeMods/Ultimate-Banking-System-UBS/wiki/Safes-and-Bullion).
 
 ## Notes
 

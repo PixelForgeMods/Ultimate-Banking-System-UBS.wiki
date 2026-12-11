@@ -1,8 +1,6 @@
-# Admin Commands
+# Operator command handbook
 
-UBS admin commands are server-operator tools for account moderation, central-bank policy, bank governance, premises, heist recovery, migration, shop repair, and test-data seeding.
-
-Required permission: Minecraft permission level `3` for players. Server console can run these commands directly.
+Use the [command reference](https://github.com/PixelForgeMods/Ultimate-Banking-System-UBS/wiki/Command-Reference) for current spellings and the in-game command browser for live suggestions. The examples below include supported aliases. Check the affected player, bank and account ID before changing funds or access.
 
 ## Command Roots and Aliases
 
@@ -246,11 +244,11 @@ Lists scheduled payments known to the Central Bank.
 
 Use this to audit recurring payments, subscription-like flows, or scheduled server-side transfers.
 
-### `/ubs admin schedule add <sourceAccountId> <targetAccountId> <amount> <frequencyTicks>`
+### `/ubs admin schedule add <sourceAccountId> <targetAccountId> <amount> <frequency>`
 
 Creates a scheduled payment from one account to another.
 
-`frequencyTicks` controls how often the payment repeats. For reference, 20 ticks is about 1 second and 24,000 ticks is about one Minecraft day.
+Use a duration such as `30m`, `12h` or `7d`. Existing scripts can still supply a bare tick count. The list shows the next run in the world’s banking zone.
 
 Use this for recurring fees, server-managed rent, test schedules, or controlled economy automation.
 
@@ -482,7 +480,7 @@ The amount must be at least `1`. Use this carefully because lowering levels may 
 
 These commands read files from the server filesystem, not from the client machine.
 
-See [Migration Guide](Migration-Guide.md) for file-format expectations and safer migration workflow.
+See [Migration Guide](https://github.com/PixelForgeMods/Ultimate-Banking-System-UBS/wiki/Migration-Guide) for file-format expectations and safer migration workflow.
 
 ### `/ubs admin import csv <path>`
 
