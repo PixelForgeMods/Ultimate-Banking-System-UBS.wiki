@@ -1,5 +1,7 @@
 # In-game PC apps
 
+[All PC signatures](https://github.com/PixelForgeMods/Ultimate-Banking-System-UBS/wiki/API-Reference-Pc) · [Test addon](https://github.com/PixelForgeMods/Ultimate-Banking-System-UBS/wiki/API-Examples) · [Desktop menu and HUD](https://github.com/PixelForgeMods/Ultimate-Banking-System-UBS/wiki/API-Extensions)
+
 Register a client-side NeoForge app with `PcAppRegistrationEvent`. The ID is the app's permanent identity. Use your mod's namespace and keep the ID stable so installations and shortcuts survive upgrades.
 
 ```java

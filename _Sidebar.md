@@ -46,6 +46,9 @@
 
 **Build an integration**
 
+- [Developer handbook and method index](https://github.com/PixelForgeMods/Ultimate-Banking-System-UBS/wiki/API-Index)
+- [Run the example addon](https://github.com/PixelForgeMods/Ultimate-Banking-System-UBS/wiki/API-Examples)
+- [Upgrade an addon](https://github.com/PixelForgeMods/Ultimate-Banking-System-UBS/wiki/API-Migration)
 - [Connect server integrations](https://github.com/PixelForgeMods/Ultimate-Banking-System-UBS/wiki/Server-Integrations)
 - [Integrate a NeoForge mod with UBS](https://github.com/PixelForgeMods/Ultimate-Banking-System-UBS/wiki/Developer-Integration-Tutorial)
 - [Java API reference](https://github.com/PixelForgeMods/Ultimate-Banking-System-UBS/wiki/Developer-API)
